@@ -5,6 +5,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: write   # needed by `gh release create`
+
 jobs:
   build-and-release:
     runs-on: ubuntu-latest
@@ -12,7 +15,7 @@ jobs:
     steps:
       # Checkout the repository
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       # Install TeX Live
       - name: Install TeX Live
